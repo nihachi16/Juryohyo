@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="eel.js"></script>
+        <link href="start.css" rel="stylesheet">
+        <title>133AnamomlphicResizer</title>
+        <script>
+            function selectDir(){
+                var dirSelecter = document.getElementById("PTitlearea");
+                dirSelecter.innerHTML = '<p id="daySelect"><select name="Dir" id="Dirx"><option value="nas" >Z:/NAS</option><option value="sd">G:/SDcard</option>'
+            }
+
+            function trigger(){
+                console.log('load start');
+                eel.readimgs();
+            }
+
+            function toEditPage(){
+                var dirPocket=document.getElementById("Dirx");
+                console.log(dirPocket.value);
+                eel.setDir(dirPocket.value);
+                location.href="editor.html";
+            }
+
+            eel.expose(showPicture)
+            function showPicture(PTitle, PData){
+                var outputArea = document.getElementById("PTitleArea");
+                outputArea.innerHTML = PTitle;
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = '<img src="' + PData + '">';
+            }
+
+            eel.expose(progress)
+            function progress(prog){
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = '<progress id="progressx" max="100" value="' + prog + '"></progress>';
+            }
+        </script>
+    </head>
+    <body>
+        <div>
+            <p id="PTitleArea">Select Directory</p>
+        </div>
+        <div>
+            <p id="PDataArea">
+                <select name="Dir" id="Dirx">
+                    <option value="Znas" >Z:/NAS</option>
+                    <option value="Gsd">G:/SDcard</option>
+                </select>
+            </p>
+        </div>
+        <div id="btnArea1">
+            <button class="btn1" id="Appbtn" onclick="toEditPage()">START</button>            
+        </div>
+    </body>
+</html>

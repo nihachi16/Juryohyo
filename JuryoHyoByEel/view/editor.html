@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="eel.js"></script>
+        <link href="editor.css" rel="stylesheet">
+        <title>133AnamomlphicResizer</title>
+        <script>
+            function trigger(){
+                console.log('load start');
+                eel.readimgs();
+            }
+
+            eel.expose(showPicture)
+            function showPicture(PTitle, PData){
+                var outputArea = document.getElementById("PTitleArea");
+                outputArea.innerHTML = PTitle;
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = '<img src="' + PData + '" width="100%" height="100%">';
+            }
+
+            eel.expose(progress)
+            function progress(prog){
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = '<progress id="progressx" max="100" value="' + prog + '"></progress>';
+            }
+
+            eel.expose(noFiles)
+            function noFiles(){
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = 'No editable files'
+            }
+
+            eel.expose(noDirs)
+            function noDirs(){
+                var outputArea = document.getElementById("PDataArea");
+                outputArea.innerHTML = 'Can\'t find target files'
+            }
+
+            function nextPic(){
+                eel.showNextPicture();
+            }
+
+            function appExecute(){
+                eel.resizePicture();
+            }
+
+            function appExecuteAll(){
+                eel.resizeAllPicture();
+            }
+
+            function appExecuteVertical(){
+                eel.resizePictureVert();
+            }
+        </script>
+    </head>
+    <body onload="trigger()">
+        <div>
+            <p id="PTitleArea">Now loading..</p>
+        </div>
+        <div>
+            <p id="PDataArea"></p>
+        </div>
+        <div id="btnArea2">  
+            <button class="btn1" id="nextbtn" onclick="nextPic()">NEXT >></button>
+        </div>
+        <div id="btnArea1">
+            <button class="btn1" id="Appbtn" onclick="appExecute()">RESIZE</button>            
+        </div>
+        <div id="btnArea4">
+            <button class="btn2" id="AppAllbtn" onclick="appExecuteAll()">RESIZE ALL</button>            
+        </div>
+        <div id="btnArea3">
+            <button class="btn2" id="AppAllbtn" onclick="appExecuteVertical()">RESIZE VERT.</button>            
+        </div>
+    </body>
+</html>
