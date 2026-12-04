@@ -1,9 +1,0 @@
-tr:nth-child(odd){
-    background-color: #ffffff;
-    color: #000000;
-}
-
-tr:nth-child(even){
-    background-color: rgb(226, 224, 255);
-    color: #000000;
-}
