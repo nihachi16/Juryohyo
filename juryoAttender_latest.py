@@ -588,6 +588,8 @@ def main(page: ft.Page):
             txt_country.value = "J"
         elif "トミカプレミアム" in maker_value:
             txt_genre.value = "PREMIUM"
+        elif "custom works" in maker_value:
+            txt_genre.value = "CW"
         elif "ジブリ" in maker_value:
             txt_genre.value = "ジブリ"
         elif "ディズニー" in maker_value:
@@ -738,6 +740,9 @@ def main(page: ft.Page):
                 assist = 2
               elif query_words[-1] == "TPU" and assist<2:
                 txt_car_name.value = txt_car_name.value.replace("TPU ", "") + "トミカプレミアム Unlimited "
+                assist = 2
+              elif query_words[-1] == "TCW" and assist<2:
+                txt_car_name.value = txt_car_name.value.replace("TCW ", "") + "tomica custom works "
                 assist = 2
 
             # 末尾の半角スペースを削除

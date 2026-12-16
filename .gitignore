@@ -8,6 +8,7 @@
 !重量表_3.1.1.xlsx
 !juryoAttender_latest.py
 !index.html
+!update_tomica_html.py
 
 # 特定の拡張子（例：すべてのCSVファイル）だけを同期したい場合
 # !*.csv
