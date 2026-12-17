@@ -582,6 +582,8 @@ def main(page: ft.Page):
             txt_genre.value = "イトヨ"
         elif "株主" in maker_value:
             txt_genre.value = "優待"
+        elif "REBORN" in maker_value:
+            txt_genre.value = "REBORN"
         elif "外国車シリーズ" in maker_value:
             txt_cata_no.value = "F"
             txt_genre.value = "青箱"
@@ -590,6 +592,7 @@ def main(page: ft.Page):
             txt_genre.value = "PREMIUM"
         elif "custom works" in maker_value:
             txt_genre.value = "CW"
+            txt_country.value = "C"
         elif "ジブリ" in maker_value:
             txt_genre.value = "ジブリ"
         elif "ディズニー" in maker_value:
@@ -743,6 +746,9 @@ def main(page: ft.Page):
                 assist = 2
               elif query_words[-1] == "TCW" and assist<2:
                 txt_car_name.value = txt_car_name.value.replace("TCW ", "") + "tomica custom works "
+                assist = 2
+              elif query_words[-1] == "REB" and assist<2:
+                txt_car_name.value = txt_car_name.value.replace("REB ", "") + "トミカ REBORN "
                 assist = 2
 
             # 末尾の半角スペースを削除
